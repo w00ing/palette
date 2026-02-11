@@ -1,0 +1,81 @@
+@keyframes paletteHudListen {
+  0% {
+    transform: scaleY(0.72);
+    opacity: 0.62;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes paletteHudScan {
+  0% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+  40% {
+    opacity: 1;
+    transform: scaleY(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill[data-mode="listening"] .bar {
+    animation: none;
+  }
+
+  .pill[data-mode="processing"] .bar::after {
+    animation: none;
+  }
+}
+
+.pill {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--card) 92%, transparent),
+    color-mix(in oklch, var(--card) 76%, transparent)
+  );
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.wave {
+  --wave-base: rgb(var(--hud-wave-rgb) / 0.44);
+  --wave-sweep: rgb(var(--hud-wave-sweep-rgb) / 0.78);
+}
+
+.bar {
+  position: relative;
+  background: var(--wave-base);
+  border-radius: 999px;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.pill[data-mode="listening"] .bar {
+  animation: paletteHudListen 860ms cubic-bezier(0.77, 0, 0.175, 1) infinite
+    alternate;
+  animation-delay: var(--d, 0ms);
+}
+
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wave-sweep);
+  border-radius: inherit;
+  opacity: 0;
+  transform-origin: 50% 50%;
+}
+
+.pill[data-mode="processing"] .bar::after {
+  animation: paletteHudScan 1100ms linear infinite;
+  animation-delay: var(--d, 0ms);
+}
+
